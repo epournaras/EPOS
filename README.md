@@ -2,7 +2,7 @@
 
 ## Installation and setup
 
-1. Download the EPOS source code from the latest release **0.0.4**.
+1. Download the EPOS source code from the latest release **0.0.6**.
 
 2. Make sure that a version of Oracle Java 8 is installed. You can download it from [here](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
 
