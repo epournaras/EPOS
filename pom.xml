@@ -12,6 +12,10 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven.compiler.source>1.8</maven.compiler.source>
 		<maven.compiler.target>1.8</maven.compiler.target>
+		<!-- was 1.9.1 / 1.6-1: Batik before 1.10 has CVE-2018-8013 (critical, GHSA-25gw-4pcc-45cf, deserialization
+			in batik-dom); 1.9.1 also pulled in xmlgraphics-commons 2.2 (CVE-2020-11988) and commons-io 1.3.1
+			(CVE-2021-29425). 1.19 is the current release and has no known advisories. -->
+		<batik.version>1.19</batik.version>
 	</properties>
 
 	<repositories>
@@ -27,22 +31,28 @@
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-core</artifactId>
-			<version>2.9.2</version>
+			<!-- was 2.9.2: upgraded to fix GHSA-wf8f-6423-gfxg, GHSA-h46c-h94j-95f3 and later advisories -->
+			<version>2.18.12</version>
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-			<version>2.9.2</version>
+			<!-- was 2.9.2: upgraded to fix critical deserialization RCEs (e.g. CVE-2018-7489) and later advisories -->
+			<version>2.18.12</version>
 		</dependency>
 
 
-		<!-- https://mvnrepository.com/artifact/log4j/log4j -->
+		<!-- log4j:log4j 1.2.17 is end-of-life and has no patched version
+			(CVE-2019-17571, CVE-2022-23305, CVE-2022-23307, CVE-2021-4104, CVE-2022-23302, CVE-2023-26464).
+			reload4j is the maintained, drop-in fork of log4j 1.2.17: same org.apache.log4j API and
+			log4j.properties format, so the bundled ProtoPeer jars keep working unchanged.
+			https://mvnrepository.com/artifact/ch.qos.reload4j/reload4j -->
 		<dependency>
-			<groupId>log4j</groupId>
-			<artifactId>log4j</artifactId>
-			<version>1.2.17</version>
+			<groupId>ch.qos.reload4j</groupId>
+			<artifactId>reload4j</artifactId>
+			<version>1.2.26</version>
 		</dependency>
 
 		<dependency>
@@ -118,15 +128,17 @@
 		<dependency>
 			<groupId>com.google.guava</groupId>
 			<artifactId>guava</artifactId>
-			<version>23.5-jre</version>
+			<!-- was 23.5-jre: upgraded to fix CVE-2018-10237, CVE-2020-8908, CVE-2023-2976, CVE-2026-102554 -->
+			<version>33.8.0-jre</version>
 		</dependency>
 
 
-		<!-- https://mvnrepository.com/artifact/batik/batik-util -->
+		<!-- was batik:batik-util:1.6-1 (2005, unmaintained group id): moved to the maintained Apache artifact -->
+		<!-- https://mvnrepository.com/artifact/org.apache.xmlgraphics/batik-util -->
 		<dependency>
-			<groupId>batik</groupId>
+			<groupId>org.apache.xmlgraphics</groupId>
 			<artifactId>batik-util</artifactId>
-			<version>1.6-1</version>
+			<version>${batik.version}</version>
 		</dependency>
 
 
@@ -139,18 +151,19 @@
 
 
 
-		<!-- https://mvnrepository.com/artifact/batik/batik-svg-dom -->
+		<!-- was batik:batik-svg-dom:1.6-1 (2005, unmaintained group id): moved to the maintained Apache artifact -->
+		<!-- https://mvnrepository.com/artifact/org.apache.xmlgraphics/batik-svg-dom -->
 		<dependency>
-			<groupId>batik</groupId>
+			<groupId>org.apache.xmlgraphics</groupId>
 			<artifactId>batik-svg-dom</artifactId>
-			<version>1.6-1</version>
+			<version>${batik.version}</version>
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/org.apache.xmlgraphics/batik-svggen -->
 		<dependency>
 			<groupId>org.apache.xmlgraphics</groupId>
 			<artifactId>batik-svggen</artifactId>
-			<version>1.9.1</version>
+			<version>${batik.version}</version>
 		</dependency>
 
 
@@ -165,7 +178,7 @@
 		<dependency>
 			<groupId>org.apache.xmlgraphics</groupId>
 			<artifactId>batik-dom</artifactId>
-			<version>1.9.1</version>
+			<version>${batik.version}</version>
 		</dependency>
 
 
